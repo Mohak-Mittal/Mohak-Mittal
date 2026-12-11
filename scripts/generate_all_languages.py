@@ -233,12 +233,12 @@ def scan_repo(owner, name):
                 header_bytes += len(data)
                 header_lines += lines
                 continue
-            if lang == LINES_ONLY:
-                loc += lines
+            if not is_code:  # JSON, XML, INI, docs, unknown text...: counted in TOTAL LINES, not in the chart
+                if COUNT_ALL_LINES:
+                    loc += lines
                 continue
             langs[lang] = langs.get(lang, 0) + len(data)
-            if is_code or COUNT_ALL_LINES:
-                loc += lines
+            loc += lines
     langs, loc = finish_scan(langs, loc, header_bytes, header_lines)
     return langs, loc, False, f"{ignored} files in ignored folders/types, {too_big} oversized"
 
@@ -272,15 +272,15 @@ def scan_repo_tree(owner, name, branch):
         if kind is None or kind[0] == "Other":
             continue
         lang, is_code, is_header = kind
-        if lang == LINES_ONLY:
-            to_fetch.append((size, e["sha"], False))
+        if not is_code:  # data/docs: only for the total line count
+            if COUNT_ALL_LINES:
+                to_fetch.append((size, e["sha"], False))
             continue
         if is_header:
             header_bytes += size
         else:
             langs[lang] = langs.get(lang, 0) + size
-        if is_code or COUNT_ALL_LINES:
-            to_fetch.append((size, e["sha"], is_header))
+        to_fetch.append((size, e["sha"], is_header))
     to_fetch.sort(reverse=True)  # biggest files hold the most lines
     partial = len(to_fetch) > MAX_BLOB_FETCH
     for size, sha, is_header in to_fetch[:MAX_BLOB_FETCH]:
