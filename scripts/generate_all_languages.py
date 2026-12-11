@@ -4,6 +4,7 @@ import html
 import json
 import os
 import sys
+import tarfile
 import time
 import urllib.error
 import urllib.parse
@@ -113,14 +114,111 @@ def unreal_cpp_bytes(owner, name, branch):
     return total
 
 
+# ---------------------------------------------------------------------------
+# Full repository scan: detects every kind of text file (not just what GitHub's
+# language API reports) and counts lines of code. Reads each repo's tarball in
+# a stream, so nothing is written to disk. Needs token permission "Contents: read".
+# ---------------------------------------------------------------------------
+MAX_REPO_KB = 800_000       # repos bigger than this use the language API instead
+MAX_FILE_BYTES = 1_000_000  # files bigger than this are ignored
+MAX_LANGUAGES = 20          # extra small languages are folded into "Other"
+
+CODE_EXT = {
+    ".py": "Python", ".pyw": "Python", ".js": "JavaScript", ".mjs": "JavaScript", ".cjs": "JavaScript",
+    ".jsx": "JavaScript", ".ts": "TypeScript", ".tsx": "TypeScript", ".html": "HTML", ".htm": "HTML",
+    ".css": "CSS", ".scss": "SCSS", ".sass": "SCSS", ".less": "Less", ".vue": "Vue", ".svelte": "Svelte",
+    ".cpp": "C++", ".cc": "C++", ".cxx": "C++", ".hpp": "C++", ".hh": "C++", ".hxx": "C++", ".inl": "C++",
+    ".c": "C", ".cs": "C#", ".java": "Java", ".kt": "Kotlin", ".kts": "Kotlin", ".swift": "Swift",
+    ".go": "Go", ".rs": "Rust", ".php": "PHP", ".rb": "Ruby", ".lua": "Lua", ".dart": "Dart",
+    ".sh": "Shell", ".bash": "Shell", ".zsh": "Shell", ".bat": "Batchfile", ".cmd": "Batchfile",
+    ".ps1": "PowerShell", ".gd": "GDScript", ".gdshader": "GDShader", ".glsl": "GLSL", ".vert": "GLSL",
+    ".frag": "GLSL", ".hlsl": "HLSL", ".usf": "HLSL", ".ush": "HLSL", ".shader": "ShaderLab",
+    ".compute": "HLSL", ".sql": "SQL", ".gradle": "Gradle", ".cmake": "CMake", ".asm": "Assembly",
+    ".r": "R", ".pl": "Perl", ".scala": "Scala", ".ex": "Elixir", ".exs": "Elixir",
+}
+CODE_NAMES = {"dockerfile": "Dockerfile", "makefile": "Makefile", "cmakelists.txt": "CMake"}
+DATA_EXT = {
+    ".json": "JSON", ".uproject": "JSON", ".uplugin": "JSON", ".yml": "YAML", ".yaml": "YAML",
+    ".toml": "TOML", ".xml": "XML", ".md": "Markdown", ".ini": "INI", ".cfg": "INI",
+    ".tscn": "Godot Scene", ".tres": "Godot Scene", ".unity": "Unity Asset", ".prefab": "Unity Asset",
+}
+SCAN_SKIP_DIRS = {
+    ".git", ".github", "node_modules", "intermediate", "binaries", "saved", "deriveddatacache",
+    ".godot", ".import", "__pycache__", "venv", ".venv", "site-packages", "vendor", "thirdparty",
+    "third_party", "bower_components", "dist", "build", ".next", ".gradle", ".idea", ".vs",
+}
+SKIP_NAMES = {"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "composer.lock", "poetry.lock", "cargo.lock"}
+SKIP_SUFFIXES = (".min.js", ".min.css", ".map", ".lock", ".svg", ".csv", ".txt", ".log")
+
+
+def scan_repo(owner, name):
+    """Return ({language: bytes}, lines_of_code) for one repo by streaming its tarball."""
+    url = f"{API}/repos/{urllib.parse.quote(owner)}/{urllib.parse.quote(name)}/tarball"
+    req = urllib.request.Request(url, headers={
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {TOKEN}",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "all-repository-languages-generator",
+    })
+    langs, loc, headers_bytes, has_cpp = {}, 0, 0, False
+    h_lines = 0
+    with urllib.request.urlopen(req, timeout=120) as resp, tarfile.open(fileobj=resp, mode="r|gz") as tar:
+        for member in tar:
+            if not member.isfile() or member.size == 0 or member.size > MAX_FILE_BYTES:
+                continue
+            parts = member.name.split("/")[1:]  # drop the "owner-repo-sha/" prefix
+            if not parts or any(d.lower() in SCAN_SKIP_DIRS for d in parts[:-1]):
+                continue
+            fname = parts[-1].lower()
+            ext = os.path.splitext(fname)[1]
+            if fname in SKIP_NAMES or fname.endswith(SKIP_SUFFIXES):
+                continue
+            is_header = ext == ".h"
+            if is_header:
+                lang, is_code = "C", True  # resolved to C or C++ after the loop
+            elif fname in CODE_NAMES:
+                lang, is_code = CODE_NAMES[fname], True
+            elif ext in CODE_EXT:
+                lang, is_code = CODE_EXT[ext], True
+            elif ext in DATA_EXT:
+                lang, is_code = DATA_EXT[ext], False
+            else:
+                lang, is_code = "Other", False
+            data = tar.extractfile(member).read()
+            if b"\0" in data[:8192]:  # binary file (images, .uasset, .blend, ...): no lines to count
+                continue
+            if lang == "Other" and member.size > 200_000:
+                continue
+            lines = sum(1 for line in data.splitlines() if line.strip())
+            if is_header:
+                headers_bytes += len(data)
+                h_lines += lines
+                continue
+            has_cpp = has_cpp or lang == "C++"
+            langs[lang] = langs.get(lang, 0) + len(data)
+            if is_code:
+                loc += lines
+    if headers_bytes:  # .h belongs to C++ when the repo has other C++ code (Unreal, etc.), else C
+        target = "C++" if has_cpp else "C"
+        langs[target] = langs.get(target, 0) + headers_bytes
+        loc += h_lines
+    return langs, loc
+
+
 def language_color(name):
     """Neon shade, stable per language."""
     shades = ["#6289b5", "#517bab", "#6b8fb9", "#4a719d", "#7597be", "#537eae"]
     return shades[sum((i + 1) * ord(ch) for i, ch in enumerate(name)) % len(shades)]
 
 
-def make_svg(totals, repo_count, scanned_count, private_count):
+def make_svg(totals, repo_count, scanned_count, private_count, total_lines=0, lines_partial=False):
     entries = sorted(totals.items(), key=lambda item: (-item[1], item[0].lower()))
+    language_count = len(entries)
+    if len(entries) > MAX_LANGUAGES:  # fold the long tail into "Other"
+        tail = entries[MAX_LANGUAGES - 1:]
+        head = [e for e in entries[:MAX_LANGUAGES - 1] if e[0] != "Other"]
+        other = sum(c for n, c in tail) + sum(c for n, c in entries[:MAX_LANGUAGES - 1] if n == "Other")
+        entries = sorted(head + [("Other", other)], key=lambda item: (-item[1], item[0].lower()))
     total_bytes = sum(totals.values()) or 1
     font = "Segoe UI,Helvetica,Arial,sans-serif"
     mono = "Consolas,'Courier New',monospace"
@@ -133,7 +231,7 @@ def make_svg(totals, repo_count, scanned_count, private_count):
     list_top = 190
     height = list_top + rows * row_h + 56
 
-    subtitle = f"{len(entries)} LANGUAGES  //  {scanned_count}/{repo_count} REPOSITORIES"
+    subtitle = f"{language_count} LANGUAGES  //  {scanned_count}/{repo_count} REPOSITORIES"
     if SHOW_PRIVATE_COUNT:
         subtitle += f"  //  {private_count} PRIVATE"
 
@@ -167,6 +265,11 @@ def make_svg(totals, repo_count, scanned_count, private_count):
         f'<text x="{pad}" y="92" fill="#658bb7" font-family="{mono}" font-size="13" letter-spacing="1.5">{html.escape(subtitle)}</text>',
         f'<rect x="{pad}" y="104" width="64" height="3" rx="2" fill="url(#accent)"/>',
     ]
+    if total_lines:
+        p += [
+            f'<text x="{width - pad}" y="62" text-anchor="end" fill="#e6edf3" font-family="{font}" font-size="26" font-weight="800">{total_lines:,}{"+" if lines_partial else ""}</text>',
+            f'<text x="{width - pad}" y="84" text-anchor="end" fill="#658bb7" font-family="{mono}" font-size="11" letter-spacing="1.5">LINES OF CODE</text>',
+        ]
 
     # Segmented overview bar
     p.append(f'<rect x="{pad}" y="118" width="{inner}" height="16" rx="8" fill="#1e2630"/>')
@@ -206,7 +309,7 @@ def make_svg(totals, repo_count, scanned_count, private_count):
 
     p.append(
         f'<text x="{width - pad}" y="{height - 24}" text-anchor="end" fill="#4e77a6" font-family="{mono}" '
-        'font-size="11" letter-spacing="1">SOURCE: GITHUB LINGUIST  //  AUTO-UPDATED DAILY</text>'
+        'font-size="11" letter-spacing="1">SOURCE: REPOSITORY SCAN  //  AUTO-UPDATED DAILY</text>'
     )
     p.append("</svg>")
     return "\n".join(p)
@@ -216,7 +319,7 @@ def main():
     if not TOKEN:
         raise RuntimeError(
             "Missing LANGUAGE_SCAN_TOKEN secret. Add a fine-grained PAT with "
-            "Metadata: read access to all repositories owned by this account."
+            "Metadata: read and Contents: read access to all repositories owned by this account."
         )
 
     print(f"Authenticating and scanning repositories owned by {USERNAME}...")
@@ -235,6 +338,7 @@ def main():
         raise RuntimeError("GitHub returned zero owned repositories. Check token repository access.")
 
     totals, scanned, private_count, failed = {}, 0, 0, []
+    total_lines, line_repos = 0, 0
     for repo in repos:
         full = repo.get("full_name", "")
         if not full or "/" not in full:
@@ -242,36 +346,50 @@ def main():
         is_private = bool(repo.get("private"))
         private_count += int(is_private)
         owner, name = full.split("/", 1)
-        path = f"/repos/{urllib.parse.quote(owner)}/{urllib.parse.quote(name)}/languages"
-        try:
-            languages = api_get(path)
-        except Exception as exc:  # keep going; report at the end
-            failed.append(full)
-            print(f"ERROR scanning {full}: {exc}", file=sys.stderr)
-            continue
-        if "C++" not in languages and repo.get("default_branch"):
+        scan = None
+        if int(repo.get("size") or 0) <= MAX_REPO_KB:
             try:
-                cpp = unreal_cpp_bytes(owner, name, repo["default_branch"])
-            except Exception as exc:  # empty repo, no access, etc.: just skip the fallback
-                cpp = 0
-                print(f"C++ fallback skipped for {full}: {exc}", file=sys.stderr)
-            if cpp:
-                languages = dict(languages, **{"C++": cpp})
-                print(f"Unreal C++ detected in {full}: {cpp} bytes")
+                scan = scan_repo(owner, name)
+            except Exception as exc:  # no Contents permission, empty repo, network...: use the language API
+                print(f"Full scan unavailable for {full} ({exc}); using GitHub language data.", file=sys.stderr)
+        else:
+            print(f"{full} is larger than {MAX_REPO_KB} KB; using GitHub language data.", file=sys.stderr)
+        if scan is not None:
+            languages, repo_lines = scan
+            total_lines += repo_lines
+            line_repos += 1
+            print(f"Scanned {full} ({'private' if is_private else 'public'}): {len(languages)} types, {repo_lines} lines of code")
+        else:
+            path = f"/repos/{urllib.parse.quote(owner)}/{urllib.parse.quote(name)}/languages"
+            try:
+                languages = api_get(path)
+            except Exception as exc:  # keep going; report at the end
+                failed.append(full)
+                print(f"ERROR scanning {full}: {exc}", file=sys.stderr)
+                continue
+            if "C++" not in languages and repo.get("default_branch"):
+                try:
+                    cpp = unreal_cpp_bytes(owner, name, repo["default_branch"])
+                except Exception as exc:  # empty repo, no access, etc.: just skip the fallback
+                    cpp = 0
+                    print(f"C++ fallback skipped for {full}: {exc}", file=sys.stderr)
+                if cpp:
+                    languages = dict(languages, **{"C++": cpp})
+                    print(f"Unreal C++ detected in {full}: {cpp} bytes")
+            print(f"Scanned {full} ({'private' if is_private else 'public'}): {len(languages)} languages (no line count)")
         scanned += 1
         for language, byte_count in languages.items():
             totals[language] = totals.get(language, 0) + int(byte_count)
-        print(f"Scanned {full} ({'private' if is_private else 'public'}): {len(languages)} languages")
 
     if failed:
         print(f"WARNING: {len(failed)} repositories could not be scanned: {', '.join(failed)}", file=sys.stderr)
     if not scanned:
         raise RuntimeError("No repositories scanned successfully; refusing to publish an empty chart.")
 
-    OUTPUT.write_text(make_svg(totals, len(repos), scanned, private_count), encoding="utf-8")
+    OUTPUT.write_text(make_svg(totals, len(repos), scanned, private_count, total_lines, line_repos < scanned), encoding="utf-8")
     print(
         f"SUCCESS: {OUTPUT}; {len(totals)} languages; {scanned}/{len(repos)} repos scanned; "
-        f"{private_count} private repos visible to token."
+        f"{private_count} private repos visible to token; {total_lines} lines of code in {line_repos} repos."
     )
 
 
