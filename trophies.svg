@@ -48,7 +48,7 @@
       </rect>
       <circle cx="90.0" cy="56" r="34" fill="#a855f7" opacity="0.18"/>
       <text x="90.0" y="68" font-size="34" text-anchor="middle">💾</text>
-      <text x="90.0" y="118" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle" filter="url(#glow6)">407 Total</text>
+      <text x="90.0" y="118" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle" filter="url(#glow6)">408 Total</text>
       <text x="90.0" y="140" font-size="10.5" fill="#e8e8f5" text-anchor="middle" opacity="0.9">Contributions</text>
       <text x="90.0" y="154" font-size="10.5" fill="#e8e8f5" text-anchor="middle" opacity="0.9">all time</text>
     </g>
