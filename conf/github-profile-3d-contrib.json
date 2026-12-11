@@ -2,18 +2,18 @@
     {
         "type": "normal",
         "fileName": "profile-custom.svg",
-        "backgroundColor": "#0d1117",
+        "backgroundColor": "#030407",
         "foregroundColor": "#c9d1d9",
-        "strongColor": "#6a9bc3",
+        "strongColor": "#00d4ff",
         "weakColor": "#30363d",
-        "radarColor": "#3f75a2",
+        "radarColor": "#a855f7",
         "growingAnimation": true,
         "contribColors": [
-            "#161b22",
-            "#1e3a5f",
-            "#2b5780",
-            "#3f75a2",
-            "#6a9bc3"
+            "#10151f",
+            "#0e4a6b",
+            "#0891b2",
+            "#00d4ff",
+            "#a5f3fc"
         ]
     }
 ]

@@ -84,7 +84,7 @@ def get_owned_repositories():
 
 
 def language_color(name):
-    """Muted steel-blue shade, stable per language."""
+    """Neon shade, stable per language."""
     shades = ["#6289b5", "#517bab", "#6b8fb9", "#4a719d", "#7597be", "#537eae"]
     return shades[sum((i + 1) * ord(ch) for i, ch in enumerate(name)) % len(shades)]
 

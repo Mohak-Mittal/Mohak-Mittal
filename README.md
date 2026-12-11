@@ -2,7 +2,7 @@
 
 <img src="hero_wave.svg" alt="Mohak Mittal" width="100%"/>
 
-<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=20&duration=2600&pause=900&color=6A9BC3&center=true&vCenter=true&width=560&lines=Building+immersive+3D+worlds;Pure+C%2B%2B+%26+Real-time+Graphics;Currently+crafting+a+horror+game;Code.+Build.+Play.+Repeat." alt="Typing SVG"/>
+<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=20&duration=2600&pause=900&color=00D4FF&center=true&vCenter=true&width=560&lines=Building+immersive+3D+worlds;Pure+C%2B%2B+%26+Real-time+Graphics;Currently+crafting+a+horror+game;Code.+Build.+Play.+Repeat." alt="Typing SVG"/>
 
 </div>
 
@@ -145,6 +145,6 @@ I'm always open to collaboration, freelance work, or just talking shop about gam
 
 </div>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:161B22,100:1E3A5F&height=90&section=footer" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:030407,100:0E4A6B&height=90&section=footer" width="100%"/>
 
 <div align="center"><i>Thanks for visiting! ⭐</i></div>
