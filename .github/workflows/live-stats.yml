@@ -30,5 +30,9 @@ jobs:
           git add github_stats.svg git_activity.svg trophies.svg
           git diff --cached --quiet && exit 0
           git commit -m "chore: update live stats"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push origin "HEAD:$GITHUB_REF_NAME"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            echo "Push failed (attempt $i), another workflow pushed first; retrying..."
+            sleep $((RANDOM % 8 + 3))
+          done
+          exit 1
