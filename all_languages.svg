@@ -9,16 +9,16 @@
 <text x="40" y="66" fill="#e6edf3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="28" font-weight="800" letter-spacing="2">ALL REPOSITORY LANGUAGES</text>
 <text x="40" y="92" fill="#658bb7" font-family="Consolas,'Courier New',monospace" font-size="13" letter-spacing="1.5">16 LANGUAGES  //  30/30 REPOSITORIES</text>
 <rect x="40" y="104" width="64" height="3" rx="2" fill="url(#accent)"/>
-<text x="860" y="62" text-anchor="end" fill="#e6edf3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="26" font-weight="800">90,646+</text>
+<text x="860" y="62" text-anchor="end" fill="#e6edf3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="26" font-weight="800">614,677+</text>
 <text x="860" y="84" text-anchor="end" fill="#658bb7" font-family="Consolas,'Courier New',monospace" font-size="11" letter-spacing="1.5">TOTAL LINES</text>
 <rect x="40" y="118" width="820" height="16" rx="8" fill="#1e2630"/>
 <g clip-path="url(#barclip)" filter="url(#glow)">
-<rect x="40.00" y="118" width="326.35" height="16" fill="#517bab"/>
-<rect x="366.35" y="118" width="152.61" height="16" fill="#537eae"/>
-<rect x="518.96" y="118" width="122.19" height="16" fill="#4a719d"/>
-<rect x="641.15" y="118" width="96.35" height="16" fill="#4a719d"/>
+<rect x="40.00" y="118" width="326.33" height="16" fill="#517bab"/>
+<rect x="366.33" y="118" width="152.60" height="16" fill="#537eae"/>
+<rect x="518.94" y="118" width="122.19" height="16" fill="#4a719d"/>
+<rect x="641.13" y="118" width="96.38" height="16" fill="#4a719d"/>
 <rect x="737.50" y="118" width="34.16" height="16" fill="#6b8fb9"/>
-<rect x="771.66" y="118" width="30.52" height="16" fill="#517bab"/>
+<rect x="771.67" y="118" width="30.52" height="16" fill="#517bab"/>
 <rect x="802.19" y="118" width="24.04" height="16" fill="#517bab"/>
 <rect x="826.22" y="118" width="17.73" height="16" fill="#6b8fb9"/>
 <rect x="843.95" y="118" width="5.64" height="16" fill="#7597be"/>
@@ -30,11 +30,11 @@
 <rect x="863.91" y="118" width="2.00" height="16" fill="#6b8fb9"/>
 <rect x="865.91" y="118" width="2.00" height="16" fill="#537eae"/>
 </g>
-<rect x="365.60" y="118" width="1.5" height="16" fill="#0f1318"/>
-<rect x="518.21" y="118" width="1.5" height="16" fill="#0f1318"/>
-<rect x="640.40" y="118" width="1.5" height="16" fill="#0f1318"/>
+<rect x="365.58" y="118" width="1.5" height="16" fill="#0f1318"/>
+<rect x="518.19" y="118" width="1.5" height="16" fill="#0f1318"/>
+<rect x="640.38" y="118" width="1.5" height="16" fill="#0f1318"/>
 <rect x="736.75" y="118" width="1.5" height="16" fill="#0f1318"/>
-<rect x="770.91" y="118" width="1.5" height="16" fill="#0f1318"/>
+<rect x="770.92" y="118" width="1.5" height="16" fill="#0f1318"/>
 <rect x="801.44" y="118" width="1.5" height="16" fill="#0f1318"/>
 <rect x="825.47" y="118" width="1.5" height="16" fill="#0f1318"/>
 <rect x="843.20" y="118" width="1.5" height="16" fill="#0f1318"/>
@@ -59,12 +59,12 @@
 <text x="60" y="294" fill="#f4f6f8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="600">JSON</text>
 <text x="430" y="294" text-anchor="end" fill="#d8dee4" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700">14.9%</text>
 <rect x="40" y="306" width="390" height="6" rx="3" fill="#1e2630"/>
-<rect x="40" y="306" width="58.12" height="6" rx="3" fill="#4a719d"/>
+<rect x="40" y="306" width="58.11" height="6" rx="3" fill="#4a719d"/>
 <circle cx="46" cy="341" r="5" fill="#4a719d" filter="url(#glow)"/>
 <text x="60" y="346" fill="#f4f6f8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="600">Python</text>
 <text x="430" y="346" text-anchor="end" fill="#d8dee4" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700">11.8%</text>
 <rect x="40" y="358" width="390" height="6" rx="3" fill="#1e2630"/>
-<rect x="40" y="358" width="45.83" height="6" rx="3" fill="#4a719d"/>
+<rect x="40" y="358" width="45.84" height="6" rx="3" fill="#4a719d"/>
 <circle cx="46" cy="393" r="5" fill="#6b8fb9" filter="url(#glow)"/>
 <text x="60" y="398" fill="#f4f6f8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="600">CSS</text>
 <text x="430" y="398" text-anchor="end" fill="#d8dee4" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700">4.2%</text>
