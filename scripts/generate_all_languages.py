@@ -83,6 +83,36 @@ def get_owned_repositories():
         page += 1
 
 
+# Unreal Engine C++ fallback: GitHub's language API can miss C++ in Unreal projects
+# (Blueprint-heavy repos, huge repos, odd layouts), so count it from the git tree.
+CPP_EXTENSIONS = (".cpp", ".cc", ".cxx", ".h", ".hpp", ".hh", ".inl")
+SKIP_DIRS = {"intermediate", "binaries", "saved", "deriveddatacache", "thirdparty"}
+
+
+def unreal_cpp_bytes(owner, name, branch):
+    """Bytes of hand-written C++ under Source/ folders of an Unreal project (0 if not Unreal)."""
+    base = f"/repos/{urllib.parse.quote(owner)}/{urllib.parse.quote(name)}/git/trees/"
+    tree = api_get(base + urllib.parse.quote(branch, safe="") + "?recursive=1")
+    entries = tree.get("tree", [])
+    if tree.get("truncated"):  # very large repo: read root files plus Source/ and Plugins/ only
+        root = api_get(base + urllib.parse.quote(branch, safe=""))
+        entries = [e for e in root.get("tree", []) if e["type"] == "blob"]
+        for e in root.get("tree", []):
+            if e["type"] == "tree" and e["path"] in ("Source", "Plugins"):
+                sub = api_get(base + e["sha"] + "?recursive=1")
+                entries += [dict(x, path=e["path"] + "/" + x["path"]) for x in sub.get("tree", [])]
+    if not any(e["type"] == "blob" and e["path"].endswith(".uproject") for e in entries):
+        return 0
+    total = 0
+    for e in entries:
+        if e["type"] != "blob" or not e["path"].lower().endswith(CPP_EXTENSIONS):
+            continue
+        dirs = e["path"].split("/")[:-1]
+        if "Source" in dirs and not any(d.lower() in SKIP_DIRS for d in dirs):
+            total += int(e.get("size", 0))
+    return total
+
+
 def language_color(name):
     """Neon shade, stable per language."""
     shades = ["#6289b5", "#517bab", "#6b8fb9", "#4a719d", "#7597be", "#537eae"]
@@ -219,6 +249,15 @@ def main():
             failed.append(full)
             print(f"ERROR scanning {full}: {exc}", file=sys.stderr)
             continue
+        if "C++" not in languages and repo.get("default_branch"):
+            try:
+                cpp = unreal_cpp_bytes(owner, name, repo["default_branch"])
+            except Exception as exc:  # empty repo, no access, etc.: just skip the fallback
+                cpp = 0
+                print(f"C++ fallback skipped for {full}: {exc}", file=sys.stderr)
+            if cpp:
+                languages = dict(languages, **{"C++": cpp})
+                print(f"Unreal C++ detected in {full}: {cpp} bytes")
         scanned += 1
         for language, byte_count in languages.items():
             totals[language] = totals.get(language, 0) + int(byte_count)
