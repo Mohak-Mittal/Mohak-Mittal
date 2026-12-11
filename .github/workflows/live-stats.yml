@@ -29,5 +29,5 @@ jobs:
           git add github_stats.svg git_activity.svg trophies.svg
           git diff --cached --quiet && exit 0
           git commit -m "chore: update live stats"
-          git pull --rebase origin main
-          git push
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

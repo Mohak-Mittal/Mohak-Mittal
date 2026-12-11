@@ -7,6 +7,7 @@ on:
   push:
     branches:
       - main
+      - master
     paths-ignore:
       - "all_languages.svg"
 
@@ -62,5 +63,5 @@ jobs:
             exit 0
           fi
           git commit -m "chore: update all repository languages"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
