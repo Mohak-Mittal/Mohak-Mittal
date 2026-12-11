@@ -21,6 +21,7 @@ jobs:
       - run: python scripts/update_live_svgs.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LANGUAGE_SCAN_TOKEN: ${{ secrets.LANGUAGE_SCAN_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
       - name: Commit changes
         run: |
