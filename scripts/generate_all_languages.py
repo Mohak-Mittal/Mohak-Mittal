@@ -124,7 +124,7 @@ def unreal_cpp_bytes(owner, name, branch):
 # ---------------------------------------------------------------------------
 MAX_REPO_KB = 300_000       # repos bigger than this skip the tarball and use the file-list scan
 MAX_FILE_BYTES = 3_000_000  # files bigger than this are ignored
-MAX_BLOB_FETCH = 1500       # most code files downloaded one by one in the file-list scan
+MAX_BLOB_FETCH = 5000       # most code files downloaded one by one in the file-list scan
 # True: total lines of every text file (blank lines, JSON, HTML, config...). False: non-blank code lines only.
 COUNT_ALL_LINES = True
 MAX_LANGUAGES = 20          # extra small languages are folded into "Other"
@@ -155,8 +155,10 @@ SCAN_SKIP_DIRS = {
     "third_party", "bower_components", "dist", "build", ".next", ".gradle", ".idea", ".vs",
 }
 SKIP_NAMES = {"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "composer.lock", "poetry.lock", "cargo.lock"}
-SKIP_SUFFIXES = (".min.js", ".min.css", ".map", ".lock", ".svg", ".csv", ".txt", ".log",
-                 ".md", ".markdown", ".mdx")  # markdown/docs are not counted
+SKIP_SUFFIXES = (".min.js", ".min.css", ".map", ".lock")  # generated files: never counted
+# Docs/text files: kept out of the language chart, but their lines count toward TOTAL LINES.
+LINES_ONLY_SUFFIXES = (".md", ".markdown", ".mdx", ".txt", ".svg", ".csv", ".log")
+LINES_ONLY = "\0lines-only"
 
 
 def classify(path):
@@ -168,6 +170,8 @@ def classify(path):
     ext = os.path.splitext(fname)[1]
     if fname in SKIP_NAMES or fname.endswith(SKIP_SUFFIXES):
         return None
+    if fname.endswith(LINES_ONLY_SUFFIXES):
+        return (LINES_ONLY, False, False) if COUNT_ALL_LINES else None
     if ext == ".h":
         return "C", True, True  # resolved to C or C++ later
     if fname in CODE_NAMES:
@@ -225,6 +229,9 @@ def scan_repo(owner, name):
                 header_bytes += len(data)
                 header_lines += lines
                 continue
+            if lang == LINES_ONLY:
+                loc += lines
+                continue
             langs[lang] = langs.get(lang, 0) + len(data)
             if is_code or COUNT_ALL_LINES:
                 loc += lines
@@ -261,6 +268,9 @@ def scan_repo_tree(owner, name, branch):
         if kind is None or kind[0] == "Other":
             continue
         lang, is_code, is_header = kind
+        if lang == LINES_ONLY:
+            to_fetch.append((size, e["sha"], False))
+            continue
         if is_header:
             header_bytes += size
         else:
