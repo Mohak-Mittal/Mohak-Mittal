@@ -55,14 +55,14 @@
 <line x1="100" y1="142" x2="780" y2="142" stroke="#ffffff" opacity="0.15"/><text x="86" y="146" text-anchor="end">21</text>
 <line x1="100" y1="116" x2="780" y2="116" stroke="#ffffff" opacity="0.15"/><text x="86" y="120" text-anchor="end">28</text>
 <line x1="100" y1="90" x2="780" y2="90" stroke="#ffffff" opacity="0.15"/><text x="86" y="94" text-anchor="end">35</text>
-<polyline points="100.0,97.4 152.3,175.4 204.6,164.3 256.9,205.1 309.2,175.4 361.5,186.6 413.8,190.3 466.2,220.0 518.5,220.0 570.8,208.9 623.1,208.9 675.4,212.6 727.7,216.3 780.0,194.0" fill="none" stroke="#00d4ff" stroke-width="3" filter="url(#glow3)"/>
-<circle cx="100.0" cy="97.4" r="4" fill="#c084fc"><title>33</title></circle><text x="100.0" y="240" text-anchor="middle">28/11</text>
-<circle cx="152.3" cy="175.4" r="4" fill="#c084fc"><title>12</title></circle><text x="152.3" y="240" text-anchor="middle">29/11</text>
+<polyline points="100.0,104.9 152.3,168.0 204.6,164.3 256.9,205.1 309.2,175.4 361.5,190.3 413.8,186.6 466.2,220.0 518.5,220.0 570.8,208.9 623.1,208.9 675.4,212.6 727.7,216.3 780.0,194.0" fill="none" stroke="#00d4ff" stroke-width="3" filter="url(#glow3)"/>
+<circle cx="100.0" cy="104.9" r="4" fill="#c084fc"><title>31</title></circle><text x="100.0" y="240" text-anchor="middle">28/11</text>
+<circle cx="152.3" cy="168.0" r="4" fill="#c084fc"><title>14</title></circle><text x="152.3" y="240" text-anchor="middle">29/11</text>
 <circle cx="204.6" cy="164.3" r="4" fill="#c084fc"><title>15</title></circle><text x="204.6" y="240" text-anchor="middle">30/11</text>
 <circle cx="256.9" cy="205.1" r="4" fill="#c084fc"><title>4</title></circle><text x="256.9" y="240" text-anchor="middle">01/12</text>
 <circle cx="309.2" cy="175.4" r="4" fill="#c084fc"><title>12</title></circle><text x="309.2" y="240" text-anchor="middle">02/12</text>
-<circle cx="361.5" cy="186.6" r="4" fill="#c084fc"><title>9</title></circle><text x="361.5" y="240" text-anchor="middle">03/12</text>
-<circle cx="413.8" cy="190.3" r="4" fill="#c084fc"><title>8</title></circle><text x="413.8" y="240" text-anchor="middle">04/12</text>
+<circle cx="361.5" cy="190.3" r="4" fill="#c084fc"><title>8</title></circle><text x="361.5" y="240" text-anchor="middle">03/12</text>
+<circle cx="413.8" cy="186.6" r="4" fill="#c084fc"><title>9</title></circle><text x="413.8" y="240" text-anchor="middle">04/12</text>
 <circle cx="466.2" cy="220.0" r="4" fill="#c084fc"><title>0</title></circle><text x="466.2" y="240" text-anchor="middle">05/12</text>
 <circle cx="518.5" cy="220.0" r="4" fill="#c084fc"><title>0</title></circle><text x="518.5" y="240" text-anchor="middle">06/12</text>
 <circle cx="570.8" cy="208.9" r="4" fill="#c084fc"><title>3</title></circle><text x="570.8" y="240" text-anchor="middle">07/12</text>
@@ -80,7 +80,7 @@
           <circle r="30" fill="url(#chipPad)" filter="url(#glow3)"/>
           <text y="7" font-size="22">📁</text>
         </g>
-        <circle cx="-8" cy="48" r="4" fill="#8fe3ff"/><text x="7" y="52" font-size="14" font-weight="bold" text-anchor="start" filter="url(#glow3)">17 Repos</text>
+        <circle cx="-8" cy="48" r="4" fill="#8fe3ff"/><text x="7" y="52" font-size="14" font-weight="bold" text-anchor="start" filter="url(#glow3)">30 Repos</text>
       </g>
 
       <g transform="translate(360,290)">
@@ -88,7 +88,7 @@
           <circle r="30" fill="url(#chipPad)" filter="url(#glow3)"/>
           <text y="7" font-size="22">💾</text>
         </g>
-        <circle cx="-8" cy="48" r="4" fill="#ffffff"/><text x="7" y="52" font-size="14" font-weight="bold" text-anchor="start" filter="url(#glow3)">223 Commits</text>
+        <circle cx="-8" cy="48" r="4" fill="#ffffff"/><text x="7" y="52" font-size="14" font-weight="bold" text-anchor="start" filter="url(#glow3)">232 Commits</text>
       </g>
 
       <g transform="translate(540,290)">
