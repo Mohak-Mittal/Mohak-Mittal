@@ -125,6 +125,8 @@ def unreal_cpp_bytes(owner, name, branch):
 MAX_REPO_KB = 300_000       # repos bigger than this skip the tarball and use the file-list scan
 MAX_FILE_BYTES = 3_000_000  # files bigger than this are ignored
 MAX_BLOB_FETCH = 1500       # most code files downloaded one by one in the file-list scan
+# True: total lines of every text file (blank lines, JSON, HTML, config...). False: non-blank code lines only.
+COUNT_ALL_LINES = True
 MAX_LANGUAGES = 20          # extra small languages are folded into "Other"
 
 CODE_EXT = {
@@ -178,6 +180,8 @@ def classify(path):
 
 
 def count_lines(data):
+    if COUNT_ALL_LINES:
+        return len(data.splitlines())
     return sum(1 for line in data.splitlines() if line.strip())
 
 
@@ -222,7 +226,7 @@ def scan_repo(owner, name):
                 header_lines += lines
                 continue
             langs[lang] = langs.get(lang, 0) + len(data)
-            if is_code:
+            if is_code or COUNT_ALL_LINES:
                 loc += lines
     langs, loc = finish_scan(langs, loc, header_bytes, header_lines)
     return langs, loc, False, f"{ignored} files in ignored folders/types, {too_big} oversized"
@@ -261,7 +265,7 @@ def scan_repo_tree(owner, name, branch):
             header_bytes += size
         else:
             langs[lang] = langs.get(lang, 0) + size
-        if is_code:
+        if is_code or COUNT_ALL_LINES:
             to_fetch.append((size, e["sha"], is_header))
     to_fetch.sort(reverse=True)  # biggest files hold the most lines
     partial = len(to_fetch) > MAX_BLOB_FETCH
@@ -345,7 +349,7 @@ def make_svg(totals, repo_count, scanned_count, private_count, total_lines=0, li
     if total_lines:
         p += [
             f'<text x="{width - pad}" y="62" text-anchor="end" fill="#e6edf3" font-family="{font}" font-size="26" font-weight="800">{total_lines:,}{"+" if lines_partial else ""}</text>',
-            f'<text x="{width - pad}" y="84" text-anchor="end" fill="#658bb7" font-family="{mono}" font-size="11" letter-spacing="1.5">LINES OF CODE</text>',
+            f'<text x="{width - pad}" y="84" text-anchor="end" fill="#658bb7" font-family="{mono}" font-size="11" letter-spacing="1.5">{"TOTAL LINES" if COUNT_ALL_LINES else "LINES OF CODE"}</text>',
         ]
 
     # Segmented overview bar
