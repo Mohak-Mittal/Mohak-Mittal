@@ -8,13 +8,15 @@ import urllib.request
 from pathlib import Path
 
 USER = os.environ.get("GITHUB_USERNAME", "Mohak-Mittal")
+# Owner's token (sees private repos/contributions); falls back to the default Actions token.
+TOKEN = os.environ.get("LANGUAGE_SCAN_TOKEN", "").strip() or os.environ["GITHUB_TOKEN"]
 
 
 def gql(query, **variables):
     req = urllib.request.Request(
         "https://api.github.com/graphql",
         data=json.dumps({"query": query, "variables": variables}).encode(),
-        headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "User-Agent": "live-svgs"})
+        headers={"Authorization": f"Bearer {TOKEN}", "User-Agent": "live-svgs"})
     with urllib.request.urlopen(req, timeout=30) as r:
         body = json.load(r)
     if body.get("errors"):
@@ -35,17 +37,18 @@ def fetch():
         for week in cal["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]:
             for d in week["contributionDays"]:
                 days[dt.date.fromisoformat(d["date"])] = d["contributionCount"]
-    repos, stars, cursor = 0, 0, None
+    repos, repos_all, stars, cursor = 0, 0, 0, None
     while True:
         page = gql("""query($u:String!,$c:String){user(login:$u){repositories(first:100,after:$c,
-          ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){totalCount
-          nodes{stargazerCount} pageInfo{hasNextPage endCursor}}}}""", u=USER, c=cursor)["user"]["repositories"]
-        repos = page["totalCount"]
-        stars += sum(n["stargazerCount"] for n in page["nodes"])
+          ownerAffiliations:OWNER,isFork:false){totalCount
+          nodes{stargazerCount isPrivate} pageInfo{hasNextPage endCursor}}}}""", u=USER, c=cursor)["user"]["repositories"]
+        repos_all = page["totalCount"]  # public + private, no forks
+        repos += sum(not n["isPrivate"] for n in page["nodes"])  # public only (trophies.svg)
+        stars += sum(n["stargazerCount"] for n in page["nodes"] if not n["isPrivate"])
         if not page["pageInfo"]["hasNextPage"]:
             break
         cursor = page["pageInfo"]["endCursor"]
-    return {"days": days, "repos": repos, "stars": stars,
+    return {"days": days, "repos": repos, "repos_all": repos_all, "stars": stars,
             "followers": user["followers"]["totalCount"], "commits": cc["totalCommitContributions"]}
 
 
@@ -110,7 +113,7 @@ def update(data, today):
     a, b = s.index('<g id="linechart"'), s.index("<!-- 4 stat category chips")
     s = s[:a] + chart(days, today) + s[b:]
     s = re.sub(r"(Real commits, real repos[^<]*|Daily contributions, last 14 days)", "Daily contributions, last 14 days", s)
-    for word, value in (("Repos", data["repos"]), ("Commits", data["commits"]),
+    for word, value in (("Repos", data["repos_all"]), ("Commits", data["commits"]),
                         ("Stars", data["stars"]), ("Streak", cur[0])):
         s = swap(rf'(>)(?:\d+ )?{word}(</text>)', [f"{value} {word}"], s)
     p.write_text(s, encoding="utf-8")
