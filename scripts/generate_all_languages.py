@@ -123,7 +123,8 @@ def unreal_cpp_bytes(owner, name, branch):
 #   3. anything else: fall back to GitHub's language API (no line count)
 # ---------------------------------------------------------------------------
 MAX_REPO_KB = 300_000       # repos bigger than this skip the tarball and use the file-list scan
-MAX_FILE_BYTES = 3_000_000  # files bigger than this are ignored
+MAX_FILE_BYTES = 25_000_000  # files bigger than this are ignored
+LARGE_FILE_NOTE = 3_000_000  # big text files above this size are listed in the log
 MAX_BLOB_FETCH = 5000       # most code files downloaded one by one in the file-list scan
 # True: total lines of every text file (blank lines, JSON, HTML, config...). False: non-blank code lines only.
 COUNT_ALL_LINES = True
@@ -213,7 +214,8 @@ def scan_repo(owner, name):
         for member in tar:
             if not member.isfile() or member.size == 0:
                 continue
-            kind = classify("/".join(member.name.split("/")[1:]))  # drop the "owner-repo-sha/" prefix
+            rel = "/".join(member.name.split("/")[1:])  # drop the "owner-repo-sha/" prefix
+            kind = classify(rel)
             if kind is None:
                 ignored += 1
                 continue
@@ -225,6 +227,8 @@ def scan_repo(owner, name):
             if b"\0" in data[:8192]:  # binary file (images, .uasset, .blend, ...): no lines to count
                 continue
             lines = count_lines(data)
+            if member.size > LARGE_FILE_NOTE:
+                print(f"  large text file counted: {rel} ({member.size / 1e6:.1f} MB, {lines} lines)")
             if is_header:
                 header_bytes += len(data)
                 header_lines += lines
