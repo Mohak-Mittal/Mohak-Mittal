@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Generate an SVG chart of all languages across public and private owned repositories."""
+import base64
 import html
 import json
 import os
@@ -116,30 +117,34 @@ def unreal_cpp_bytes(owner, name, branch):
 
 # ---------------------------------------------------------------------------
 # Full repository scan: detects every kind of text file (not just what GitHub's
-# language API reports) and counts lines of code. Reads each repo's tarball in
-# a stream, so nothing is written to disk. Needs token permission "Contents: read".
+# language API reports) and counts lines of code. Needs token permission "Contents: read".
+#   1. normal repos: stream the tarball (reads every file)
+#   2. huge repos (Unreal etc.): read the file list, download only the code files
+#   3. anything else: fall back to GitHub's language API (no line count)
 # ---------------------------------------------------------------------------
-MAX_REPO_KB = 800_000       # repos bigger than this use the language API instead
-MAX_FILE_BYTES = 1_000_000  # files bigger than this are ignored
+MAX_REPO_KB = 300_000       # repos bigger than this skip the tarball and use the file-list scan
+MAX_FILE_BYTES = 3_000_000  # files bigger than this are ignored
+MAX_BLOB_FETCH = 1500       # most code files downloaded one by one in the file-list scan
 MAX_LANGUAGES = 20          # extra small languages are folded into "Other"
 
 CODE_EXT = {
     ".py": "Python", ".pyw": "Python", ".js": "JavaScript", ".mjs": "JavaScript", ".cjs": "JavaScript",
     ".jsx": "JavaScript", ".ts": "TypeScript", ".tsx": "TypeScript", ".html": "HTML", ".htm": "HTML",
     ".css": "CSS", ".scss": "SCSS", ".sass": "SCSS", ".less": "Less", ".vue": "Vue", ".svelte": "Svelte",
+    ".astro": "Astro", ".ejs": "EJS", ".pug": "Pug", ".hbs": "Handlebars",
     ".cpp": "C++", ".cc": "C++", ".cxx": "C++", ".hpp": "C++", ".hh": "C++", ".hxx": "C++", ".inl": "C++",
     ".c": "C", ".cs": "C#", ".java": "Java", ".kt": "Kotlin", ".kts": "Kotlin", ".swift": "Swift",
     ".go": "Go", ".rs": "Rust", ".php": "PHP", ".rb": "Ruby", ".lua": "Lua", ".dart": "Dart",
     ".sh": "Shell", ".bash": "Shell", ".zsh": "Shell", ".bat": "Batchfile", ".cmd": "Batchfile",
     ".ps1": "PowerShell", ".gd": "GDScript", ".gdshader": "GDShader", ".glsl": "GLSL", ".vert": "GLSL",
-    ".frag": "GLSL", ".hlsl": "HLSL", ".usf": "HLSL", ".ush": "HLSL", ".shader": "ShaderLab",
+    ".frag": "GLSL", ".wgsl": "WGSL", ".hlsl": "HLSL", ".usf": "HLSL", ".ush": "HLSL", ".shader": "ShaderLab",
     ".compute": "HLSL", ".sql": "SQL", ".gradle": "Gradle", ".cmake": "CMake", ".asm": "Assembly",
-    ".r": "R", ".pl": "Perl", ".scala": "Scala", ".ex": "Elixir", ".exs": "Elixir",
+    ".r": "R", ".pl": "Perl", ".scala": "Scala", ".ex": "Elixir", ".exs": "Elixir", ".ino": "Arduino",
 }
 CODE_NAMES = {"dockerfile": "Dockerfile", "makefile": "Makefile", "cmakelists.txt": "CMake"}
 DATA_EXT = {
     ".json": "JSON", ".uproject": "JSON", ".uplugin": "JSON", ".yml": "YAML", ".yaml": "YAML",
-    ".toml": "TOML", ".xml": "XML", ".md": "Markdown", ".ini": "INI", ".cfg": "INI",
+    ".toml": "TOML", ".xml": "XML", ".ini": "INI", ".cfg": "INI",
     ".tscn": "Godot Scene", ".tres": "Godot Scene", ".unity": "Unity Asset", ".prefab": "Unity Asset",
 }
 SCAN_SKIP_DIRS = {
@@ -148,11 +153,45 @@ SCAN_SKIP_DIRS = {
     "third_party", "bower_components", "dist", "build", ".next", ".gradle", ".idea", ".vs",
 }
 SKIP_NAMES = {"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "composer.lock", "poetry.lock", "cargo.lock"}
-SKIP_SUFFIXES = (".min.js", ".min.css", ".map", ".lock", ".svg", ".csv", ".txt", ".log")
+SKIP_SUFFIXES = (".min.js", ".min.css", ".map", ".lock", ".svg", ".csv", ".txt", ".log",
+                 ".md", ".markdown", ".mdx")  # markdown/docs are not counted
+
+
+def classify(path):
+    """(language, is_code, is_header) for a file path, None to ignore it, ('Other', False, False) if unknown."""
+    parts = path.split("/")
+    if not parts or any(d.lower() in SCAN_SKIP_DIRS for d in parts[:-1]):
+        return None
+    fname = parts[-1].lower()
+    ext = os.path.splitext(fname)[1]
+    if fname in SKIP_NAMES or fname.endswith(SKIP_SUFFIXES):
+        return None
+    if ext == ".h":
+        return "C", True, True  # resolved to C or C++ later
+    if fname in CODE_NAMES:
+        return CODE_NAMES[fname], True, False
+    if ext in CODE_EXT:
+        return CODE_EXT[ext], True, False
+    if ext in DATA_EXT:
+        return DATA_EXT[ext], False, False
+    return "Other", False, False
+
+
+def count_lines(data):
+    return sum(1 for line in data.splitlines() if line.strip())
+
+
+def finish_scan(langs, loc, header_bytes, header_lines):
+    """.h belongs to C++ when the repo has other C++ code (Unreal, etc.), else C."""
+    if header_bytes:
+        target = "C++" if "C++" in langs else "C"
+        langs[target] = langs.get(target, 0) + header_bytes
+        loc += header_lines
+    return langs, loc
 
 
 def scan_repo(owner, name):
-    """Return ({language: bytes}, lines_of_code) for one repo by streaming its tarball."""
+    """Stream the repo tarball. Returns ({language: bytes}, lines_of_code, partial, note)."""
     url = f"{API}/repos/{urllib.parse.quote(owner)}/{urllib.parse.quote(name)}/tarball"
     req = urllib.request.Request(url, headers={
         "Accept": "application/vnd.github+json",
@@ -160,49 +199,87 @@ def scan_repo(owner, name):
         "X-GitHub-Api-Version": "2022-11-28",
         "User-Agent": "all-repository-languages-generator",
     })
-    langs, loc, headers_bytes, has_cpp = {}, 0, 0, False
-    h_lines = 0
+    langs, loc, header_bytes, header_lines = {}, 0, 0, 0
+    too_big = ignored = 0
     with urllib.request.urlopen(req, timeout=120) as resp, tarfile.open(fileobj=resp, mode="r|gz") as tar:
         for member in tar:
-            if not member.isfile() or member.size == 0 or member.size > MAX_FILE_BYTES:
+            if not member.isfile() or member.size == 0:
                 continue
-            parts = member.name.split("/")[1:]  # drop the "owner-repo-sha/" prefix
-            if not parts or any(d.lower() in SCAN_SKIP_DIRS for d in parts[:-1]):
+            kind = classify("/".join(member.name.split("/")[1:]))  # drop the "owner-repo-sha/" prefix
+            if kind is None:
+                ignored += 1
                 continue
-            fname = parts[-1].lower()
-            ext = os.path.splitext(fname)[1]
-            if fname in SKIP_NAMES or fname.endswith(SKIP_SUFFIXES):
+            lang, is_code, is_header = kind
+            if member.size > MAX_FILE_BYTES or (lang == "Other" and member.size > 200_000):
+                too_big += 1
                 continue
-            is_header = ext == ".h"
-            if is_header:
-                lang, is_code = "C", True  # resolved to C or C++ after the loop
-            elif fname in CODE_NAMES:
-                lang, is_code = CODE_NAMES[fname], True
-            elif ext in CODE_EXT:
-                lang, is_code = CODE_EXT[ext], True
-            elif ext in DATA_EXT:
-                lang, is_code = DATA_EXT[ext], False
-            else:
-                lang, is_code = "Other", False
             data = tar.extractfile(member).read()
             if b"\0" in data[:8192]:  # binary file (images, .uasset, .blend, ...): no lines to count
                 continue
-            if lang == "Other" and member.size > 200_000:
-                continue
-            lines = sum(1 for line in data.splitlines() if line.strip())
+            lines = count_lines(data)
             if is_header:
-                headers_bytes += len(data)
-                h_lines += lines
+                header_bytes += len(data)
+                header_lines += lines
                 continue
-            has_cpp = has_cpp or lang == "C++"
             langs[lang] = langs.get(lang, 0) + len(data)
             if is_code:
                 loc += lines
-    if headers_bytes:  # .h belongs to C++ when the repo has other C++ code (Unreal, etc.), else C
-        target = "C++" if has_cpp else "C"
-        langs[target] = langs.get(target, 0) + headers_bytes
-        loc += h_lines
-    return langs, loc
+    langs, loc = finish_scan(langs, loc, header_bytes, header_lines)
+    return langs, loc, False, f"{ignored} files in ignored folders/types, {too_big} oversized"
+
+
+def list_tree(owner, name, branch):
+    """File list of a repo's default branch, without downloading the files."""
+    base = f"/repos/{urllib.parse.quote(owner)}/{urllib.parse.quote(name)}/git/trees/"
+    ref = urllib.parse.quote(branch, safe="")
+    tree = api_get(base + ref + "?recursive=1")
+    entries = tree.get("tree", [])
+    if tree.get("truncated"):  # giant repo: walk the top-level folders one by one, skipping Content/
+        root = api_get(base + ref)
+        entries = [e for e in root.get("tree", []) if e["type"] == "blob"]
+        for e in root.get("tree", []):
+            if e["type"] == "tree" and e["path"].lower() not in SCAN_SKIP_DIRS | {"content"}:
+                sub = api_get(base + e["sha"] + "?recursive=1")
+                entries += [dict(x, path=e["path"] + "/" + x["path"]) for x in sub.get("tree", [])]
+    return entries
+
+
+def scan_repo_tree(owner, name, branch):
+    """For huge repos: sizes from the file list, lines from downloading only the code files."""
+    entries = list_tree(owner, name, branch)
+    langs, loc, header_bytes, header_lines = {}, 0, 0, 0
+    to_fetch = []  # (size, sha, is_header, lang)
+    for e in entries:
+        size = int(e.get("size") or 0)
+        if e["type"] != "blob" or size == 0 or size > MAX_FILE_BYTES:
+            continue
+        kind = classify(e["path"])
+        if kind is None or kind[0] == "Other":
+            continue
+        lang, is_code, is_header = kind
+        if is_header:
+            header_bytes += size
+        else:
+            langs[lang] = langs.get(lang, 0) + size
+        if is_code:
+            to_fetch.append((size, e["sha"], is_header))
+    to_fetch.sort(reverse=True)  # biggest files hold the most lines
+    partial = len(to_fetch) > MAX_BLOB_FETCH
+    for size, sha, is_header in to_fetch[:MAX_BLOB_FETCH]:
+        try:
+            blob = api_get(f"/repos/{urllib.parse.quote(owner)}/{urllib.parse.quote(name)}/git/blobs/{sha}")
+            data = base64.b64decode(blob["content"]) if blob.get("encoding") == "base64" else blob["content"].encode()
+        except Exception as exc:
+            print(f"  could not read a file in {owner}/{name}: {exc}", file=sys.stderr)
+            partial = True
+            continue
+        lines = count_lines(data)
+        if is_header:
+            header_lines += lines
+        else:
+            loc += lines
+    langs, loc = finish_scan(langs, loc, header_bytes, header_lines)
+    return langs, loc, partial, f"file-list scan, {min(len(to_fetch), MAX_BLOB_FETCH)} code files read"
 
 
 def language_color(name):
@@ -338,7 +415,7 @@ def main():
         raise RuntimeError("GitHub returned zero owned repositories. Check token repository access.")
 
     totals, scanned, private_count, failed = {}, 0, 0, []
-    total_lines, line_repos = 0, 0
+    total_lines, partial_repos = 0, []
     for repo in repos:
         full = repo.get("full_name", "")
         if not full or "/" not in full:
@@ -350,16 +427,21 @@ def main():
         if int(repo.get("size") or 0) <= MAX_REPO_KB:
             try:
                 scan = scan_repo(owner, name)
-            except Exception as exc:  # no Contents permission, empty repo, network...: use the language API
-                print(f"Full scan unavailable for {full} ({exc}); using GitHub language data.", file=sys.stderr)
-        else:
-            print(f"{full} is larger than {MAX_REPO_KB} KB; using GitHub language data.", file=sys.stderr)
+            except Exception as exc:  # no Contents permission, empty repo, network...
+                print(f"Full scan failed for {full} ({exc}).", file=sys.stderr)
+        if scan is None and repo.get("default_branch"):
+            try:
+                scan = scan_repo_tree(owner, name, repo["default_branch"])
+            except Exception as exc:
+                print(f"File-list scan failed for {full} ({exc}); using GitHub language data.", file=sys.stderr)
         if scan is not None:
-            languages, repo_lines = scan
+            languages, repo_lines, repo_partial, note = scan
             total_lines += repo_lines
-            line_repos += 1
-            print(f"Scanned {full} ({'private' if is_private else 'public'}): {len(languages)} types, {repo_lines} lines of code")
+            if repo_partial:
+                partial_repos.append(f"{full} (some files not read)")
+            print(f"Scanned {full} ({'private' if is_private else 'public'}): {repo_lines} lines of code; {note}")
         else:
+            partial_repos.append(f"{full} (no line count)")
             path = f"/repos/{urllib.parse.quote(owner)}/{urllib.parse.quote(name)}/languages"
             try:
                 languages = api_get(path)
@@ -381,15 +463,17 @@ def main():
         for language, byte_count in languages.items():
             totals[language] = totals.get(language, 0) + int(byte_count)
 
+    if partial_repos:
+        print("WARNING: line counts incomplete for: " + "; ".join(partial_repos), file=sys.stderr)
     if failed:
         print(f"WARNING: {len(failed)} repositories could not be scanned: {', '.join(failed)}", file=sys.stderr)
     if not scanned:
         raise RuntimeError("No repositories scanned successfully; refusing to publish an empty chart.")
 
-    OUTPUT.write_text(make_svg(totals, len(repos), scanned, private_count, total_lines, line_repos < scanned), encoding="utf-8")
+    OUTPUT.write_text(make_svg(totals, len(repos), scanned, private_count, total_lines, bool(partial_repos)), encoding="utf-8")
     print(
         f"SUCCESS: {OUTPUT}; {len(totals)} languages; {scanned}/{len(repos)} repos scanned; "
-        f"{private_count} private repos visible to token; {total_lines} lines of code in {line_repos} repos."
+        f"{private_count} private repos visible to token; {total_lines} lines of code; {len(partial_repos)} repos with incomplete line counts."
     )
 
 
