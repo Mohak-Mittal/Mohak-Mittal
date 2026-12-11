@@ -47,7 +47,7 @@
       <!-- Total Contributions -->
       <g transform="translate(165,150)">
         <g><animateTransform attributeName="transform" type="translate" values="0,0;0,-6;0,0" dur="3s" begin="0s" repeatCount="indefinite"/>
-          <text y="0" font-size="46" font-weight="bold" fill="#a855f7" filter="url(#glow5)">403</text>
+          <text y="0" font-size="46" font-weight="bold" fill="#a855f7" filter="url(#glow5)">404</text>
         </g>
         <text y="34" font-size="14" font-weight="bold" fill="#a855f7">Total Contributions</text>
         <text y="56" font-size="12" fill="#e8e8f5" opacity="0.85">Jan 23, 2026 - Present</text>
