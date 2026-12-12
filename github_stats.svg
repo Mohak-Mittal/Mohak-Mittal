@@ -60,10 +60,10 @@
           <text y="-22" font-size="20">🔥
             <animate attributeName="opacity" values="1;0.5;1" dur="1s" repeatCount="indefinite"/>
           </text>
-          <text y="10" font-size="26" font-weight="bold" fill="#7dd3fc">5</text>
+          <text y="10" font-size="26" font-weight="bold" fill="#7dd3fc">6</text>
         </g>
         <text y="76" font-size="14" font-weight="bold" fill="#ffffff" filter="url(#glow5)">Current Streak</text>
-        <text y="98" font-size="12" fill="#e8e8f5" opacity="0.85">Dec 07, 2026 - Dec 11, 2026</text>
+        <text y="98" font-size="12" fill="#e8e8f5" opacity="0.85">Dec 07, 2026 - Dec 12, 2026</text>
       </g>
 
       <!-- Longest Streak -->
