@@ -55,21 +55,21 @@
 <line x1="100" y1="142" x2="780" y2="142" stroke="#ffffff" opacity="0.15"/><text x="86" y="146" text-anchor="end">18</text>
 <line x1="100" y1="116" x2="780" y2="116" stroke="#ffffff" opacity="0.15"/><text x="86" y="120" text-anchor="end">24</text>
 <line x1="100" y1="90" x2="780" y2="90" stroke="#ffffff" opacity="0.15"/><text x="86" y="94" text-anchor="end">30</text>
-<polyline points="100.0,185.3 152.3,181.0 204.6,220.0 256.9,220.0 309.2,207.0 361.5,207.0 413.8,211.3 466.2,215.7 518.5,189.7 570.8,103.0 623.1,146.3 675.4,181.0 727.7,155.0 780.0,207.0" fill="none" stroke="#00d4ff" stroke-width="3" filter="url(#glow3)"/>
-<circle cx="100.0" cy="185.3" r="4" fill="#c084fc"><title>8</title></circle><text x="100.0" y="240" text-anchor="middle">03/12</text>
-<circle cx="152.3" cy="181.0" r="4" fill="#c084fc"><title>9</title></circle><text x="152.3" y="240" text-anchor="middle">04/12</text>
-<circle cx="204.6" cy="220.0" r="4" fill="#c084fc"><title>0</title></circle><text x="204.6" y="240" text-anchor="middle">05/12</text>
-<circle cx="256.9" cy="220.0" r="4" fill="#c084fc"><title>0</title></circle><text x="256.9" y="240" text-anchor="middle">06/12</text>
-<circle cx="309.2" cy="207.0" r="4" fill="#c084fc"><title>3</title></circle><text x="309.2" y="240" text-anchor="middle">07/12</text>
-<circle cx="361.5" cy="207.0" r="4" fill="#c084fc"><title>3</title></circle><text x="361.5" y="240" text-anchor="middle">08/12</text>
-<circle cx="413.8" cy="211.3" r="4" fill="#c084fc"><title>2</title></circle><text x="413.8" y="240" text-anchor="middle">09/12</text>
-<circle cx="466.2" cy="215.7" r="4" fill="#c084fc"><title>1</title></circle><text x="466.2" y="240" text-anchor="middle">10/12</text>
-<circle cx="518.5" cy="189.7" r="4" fill="#c084fc"><title>7</title></circle><text x="518.5" y="240" text-anchor="middle">11/12</text>
-<circle cx="570.8" cy="103.0" r="4" fill="#c084fc"><title>27</title></circle><text x="570.8" y="240" text-anchor="middle">12/12</text>
-<circle cx="623.1" cy="146.3" r="4" fill="#c084fc"><title>17</title></circle><text x="623.1" y="240" text-anchor="middle">13/12</text>
-<circle cx="675.4" cy="181.0" r="4" fill="#c084fc"><title>9</title></circle><text x="675.4" y="240" text-anchor="middle">14/12</text>
-<circle cx="727.7" cy="155.0" r="4" fill="#c084fc"><title>15</title></circle><text x="727.7" y="240" text-anchor="middle">15/12</text>
-<circle cx="780.0" cy="207.0" r="4" fill="#c084fc"><title>3</title></circle><text x="780.0" y="240" text-anchor="middle">16/12</text>
+<polyline points="100.0,181.0 152.3,220.0 204.6,220.0 256.9,207.0 309.2,207.0 361.5,211.3 413.8,215.7 466.2,189.7 518.5,103.0 570.8,146.3 623.1,181.0 675.4,155.0 727.7,207.0 780.0,220.0" fill="none" stroke="#00d4ff" stroke-width="3" filter="url(#glow3)"/>
+<circle cx="100.0" cy="181.0" r="4" fill="#c084fc"><title>9</title></circle><text x="100.0" y="240" text-anchor="middle">04/12</text>
+<circle cx="152.3" cy="220.0" r="4" fill="#c084fc"><title>0</title></circle><text x="152.3" y="240" text-anchor="middle">05/12</text>
+<circle cx="204.6" cy="220.0" r="4" fill="#c084fc"><title>0</title></circle><text x="204.6" y="240" text-anchor="middle">06/12</text>
+<circle cx="256.9" cy="207.0" r="4" fill="#c084fc"><title>3</title></circle><text x="256.9" y="240" text-anchor="middle">07/12</text>
+<circle cx="309.2" cy="207.0" r="4" fill="#c084fc"><title>3</title></circle><text x="309.2" y="240" text-anchor="middle">08/12</text>
+<circle cx="361.5" cy="211.3" r="4" fill="#c084fc"><title>2</title></circle><text x="361.5" y="240" text-anchor="middle">09/12</text>
+<circle cx="413.8" cy="215.7" r="4" fill="#c084fc"><title>1</title></circle><text x="413.8" y="240" text-anchor="middle">10/12</text>
+<circle cx="466.2" cy="189.7" r="4" fill="#c084fc"><title>7</title></circle><text x="466.2" y="240" text-anchor="middle">11/12</text>
+<circle cx="518.5" cy="103.0" r="4" fill="#c084fc"><title>27</title></circle><text x="518.5" y="240" text-anchor="middle">12/12</text>
+<circle cx="570.8" cy="146.3" r="4" fill="#c084fc"><title>17</title></circle><text x="570.8" y="240" text-anchor="middle">13/12</text>
+<circle cx="623.1" cy="181.0" r="4" fill="#c084fc"><title>9</title></circle><text x="623.1" y="240" text-anchor="middle">14/12</text>
+<circle cx="675.4" cy="155.0" r="4" fill="#c084fc"><title>15</title></circle><text x="675.4" y="240" text-anchor="middle">15/12</text>
+<circle cx="727.7" cy="207.0" r="4" fill="#c084fc"><title>3</title></circle><text x="727.7" y="240" text-anchor="middle">16/12</text>
+<circle cx="780.0" cy="220.0" r="4" fill="#c084fc"><title>0</title></circle><text x="780.0" y="240" text-anchor="middle">17/12</text>
 </g>
 
     <!-- 4 stat category chips, floating -->
