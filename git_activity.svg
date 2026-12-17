@@ -88,7 +88,7 @@
           <circle r="30" fill="url(#chipPad)" filter="url(#glow3)"/>
           <text y="7" font-size="22">💾</text>
         </g>
-        <circle cx="-8" cy="48" r="4" fill="#ffffff"/><text x="7" y="52" font-size="14" font-weight="bold" text-anchor="start" filter="url(#glow3)">263 Commits</text>
+        <circle cx="-8" cy="48" r="4" fill="#ffffff"/><text x="7" y="52" font-size="14" font-weight="bold" text-anchor="start" filter="url(#glow3)">58 Commits</text>
       </g>
 
       <g transform="translate(540,290)">
@@ -96,7 +96,7 @@
           <circle r="30" fill="url(#chipPad)" filter="url(#glow3)"/>
           <text y="7" font-size="22">⭐</text>
         </g>
-        <circle cx="-8" cy="48" r="4" fill="#34d399"/><text x="7" y="52" font-size="14" font-weight="bold" text-anchor="start" filter="url(#glow3)">15 Stars</text>
+        <circle cx="-8" cy="48" r="4" fill="#34d399"/><text x="7" y="52" font-size="14" font-weight="bold" text-anchor="start" filter="url(#glow3)">1 Stars</text>
       </g>
 
       <g transform="translate(720,290)">
