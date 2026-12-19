@@ -55,7 +55,7 @@
 <line x1="100" y1="142" x2="780" y2="142" stroke="#ffffff" opacity="0.15"/><text x="86" y="146" text-anchor="end">18</text>
 <line x1="100" y1="116" x2="780" y2="116" stroke="#ffffff" opacity="0.15"/><text x="86" y="120" text-anchor="end">24</text>
 <line x1="100" y1="90" x2="780" y2="90" stroke="#ffffff" opacity="0.15"/><text x="86" y="94" text-anchor="end">30</text>
-<polyline points="100.0,220.0 152.3,207.0 204.6,207.0 256.9,211.3 309.2,215.7 361.5,189.7 413.8,103.0 466.2,146.3 518.5,181.0 570.8,155.0 623.1,207.0 675.4,207.0 727.7,176.7 780.0,215.7" fill="none" stroke="#00d4ff" stroke-width="3" filter="url(#glow3)"/>
+<polyline points="100.0,220.0 152.3,207.0 204.6,207.0 256.9,211.3 309.2,215.7 361.5,189.7 413.8,103.0 466.2,146.3 518.5,181.0 570.8,155.0 623.1,207.0 675.4,207.0 727.7,176.7 780.0,207.0" fill="none" stroke="#00d4ff" stroke-width="3" filter="url(#glow3)"/>
 <circle cx="100.0" cy="220.0" r="4" fill="#c084fc"><title>0</title></circle><text x="100.0" y="240" text-anchor="middle">06/12</text>
 <circle cx="152.3" cy="207.0" r="4" fill="#c084fc"><title>3</title></circle><text x="152.3" y="240" text-anchor="middle">07/12</text>
 <circle cx="204.6" cy="207.0" r="4" fill="#c084fc"><title>3</title></circle><text x="204.6" y="240" text-anchor="middle">08/12</text>
@@ -69,7 +69,7 @@
 <circle cx="623.1" cy="207.0" r="4" fill="#c084fc"><title>3</title></circle><text x="623.1" y="240" text-anchor="middle">16/12</text>
 <circle cx="675.4" cy="207.0" r="4" fill="#c084fc"><title>3</title></circle><text x="675.4" y="240" text-anchor="middle">17/12</text>
 <circle cx="727.7" cy="176.7" r="4" fill="#c084fc"><title>10</title></circle><text x="727.7" y="240" text-anchor="middle">18/12</text>
-<circle cx="780.0" cy="215.7" r="4" fill="#c084fc"><title>1</title></circle><text x="780.0" y="240" text-anchor="middle">19/12</text>
+<circle cx="780.0" cy="207.0" r="4" fill="#c084fc"><title>3</title></circle><text x="780.0" y="240" text-anchor="middle">19/12</text>
 </g>
 
     <!-- 4 stat category chips, floating -->
@@ -80,7 +80,7 @@
           <circle r="30" fill="url(#chipPad)" filter="url(#glow3)"/>
           <text y="7" font-size="22">📁</text>
         </g>
-        <circle cx="-8" cy="48" r="4" fill="#8fe3ff"/><text x="7" y="52" font-size="14" font-weight="bold" text-anchor="start" filter="url(#glow3)">35 Repos</text>
+        <circle cx="-8" cy="48" r="4" fill="#8fe3ff"/><text x="7" y="52" font-size="14" font-weight="bold" text-anchor="start" filter="url(#glow3)">36 Repos</text>
       </g>
 
       <g transform="translate(360,290)">
