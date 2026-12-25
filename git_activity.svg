@@ -55,7 +55,7 @@
 <line x1="100" y1="142" x2="780" y2="142" stroke="#ffffff" opacity="0.15"/><text x="86" y="146" text-anchor="end">18</text>
 <line x1="100" y1="116" x2="780" y2="116" stroke="#ffffff" opacity="0.15"/><text x="86" y="120" text-anchor="end">24</text>
 <line x1="100" y1="90" x2="780" y2="90" stroke="#ffffff" opacity="0.15"/><text x="86" y="94" text-anchor="end">30</text>
-<polyline points="100.0,103.0 152.3,146.3 204.6,181.0 256.9,155.0 309.2,207.0 361.5,207.0 413.8,176.7 466.2,207.0 518.5,220.0 570.8,207.0 623.1,194.0 675.4,198.3 727.7,185.3 780.0,215.7" fill="none" stroke="#00d4ff" stroke-width="3" filter="url(#glow3)"/>
+<polyline points="100.0,103.0 152.3,146.3 204.6,181.0 256.9,155.0 309.2,207.0 361.5,207.0 413.8,176.7 466.2,207.0 518.5,220.0 570.8,207.0 623.1,194.0 675.4,198.3 727.7,185.3 780.0,211.3" fill="none" stroke="#00d4ff" stroke-width="3" filter="url(#glow3)"/>
 <circle cx="100.0" cy="103.0" r="4" fill="#c084fc"><title>27</title></circle><text x="100.0" y="240" text-anchor="middle">12/12</text>
 <circle cx="152.3" cy="146.3" r="4" fill="#c084fc"><title>17</title></circle><text x="152.3" y="240" text-anchor="middle">13/12</text>
 <circle cx="204.6" cy="181.0" r="4" fill="#c084fc"><title>9</title></circle><text x="204.6" y="240" text-anchor="middle">14/12</text>
@@ -69,7 +69,7 @@
 <circle cx="623.1" cy="194.0" r="4" fill="#c084fc"><title>6</title></circle><text x="623.1" y="240" text-anchor="middle">22/12</text>
 <circle cx="675.4" cy="198.3" r="4" fill="#c084fc"><title>5</title></circle><text x="675.4" y="240" text-anchor="middle">23/12</text>
 <circle cx="727.7" cy="185.3" r="4" fill="#c084fc"><title>8</title></circle><text x="727.7" y="240" text-anchor="middle">24/12</text>
-<circle cx="780.0" cy="215.7" r="4" fill="#c084fc"><title>1</title></circle><text x="780.0" y="240" text-anchor="middle">25/12</text>
+<circle cx="780.0" cy="211.3" r="4" fill="#c084fc"><title>2</title></circle><text x="780.0" y="240" text-anchor="middle">25/12</text>
 </g>
 
     <!-- 4 stat category chips, floating -->
@@ -88,7 +88,7 @@
           <circle r="30" fill="url(#chipPad)" filter="url(#glow3)"/>
           <text y="7" font-size="22">💾</text>
         </g>
-        <circle cx="-8" cy="48" r="4" fill="#ffffff"/><text x="7" y="52" font-size="14" font-weight="bold" text-anchor="start" filter="url(#glow3)">45 Commits</text>
+        <circle cx="-8" cy="48" r="4" fill="#ffffff"/><text x="7" y="52" font-size="14" font-weight="bold" text-anchor="start" filter="url(#glow3)">46 Commits</text>
       </g>
 
       <g transform="translate(540,290)">
