@@ -9,31 +9,31 @@
 <text x="40" y="66" fill="#e6edf3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="28" font-weight="800" letter-spacing="2">ALL REPOSITORY LANGUAGES</text>
 <text x="40" y="92" fill="#658bb7" font-family="Consolas,'Courier New',monospace" font-size="13" letter-spacing="1.5">13 LANGUAGES  //  40/40 REPOSITORIES</text>
 <rect x="40" y="104" width="64" height="3" rx="2" fill="url(#accent)"/>
-<text x="860" y="62" text-anchor="end" fill="#e6edf3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="26" font-weight="800">1,337,148</text>
+<text x="860" y="62" text-anchor="end" fill="#e6edf3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="26" font-weight="800">1,338,682</text>
 <text x="860" y="84" text-anchor="end" fill="#658bb7" font-family="Consolas,'Courier New',monospace" font-size="11" letter-spacing="1.5">TOTAL LINES</text>
 <rect x="40" y="118" width="820" height="16" rx="8" fill="#1e2630"/>
 <g clip-path="url(#barclip)" filter="url(#glow)">
-<rect x="40.00" y="118" width="323.80" height="16" fill="#517bab"/>
-<rect x="363.80" y="118" width="230.39" height="16" fill="#537eae"/>
-<rect x="594.18" y="118" width="140.86" height="16" fill="#4a719d"/>
-<rect x="735.04" y="118" width="44.17" height="16" fill="#6b8fb9"/>
-<rect x="779.21" y="118" width="39.27" height="16" fill="#6b8fb9"/>
-<rect x="818.48" y="118" width="24.10" height="16" fill="#517bab"/>
-<rect x="842.58" y="118" width="9.31" height="16" fill="#6289b5"/>
-<rect x="851.89" y="118" width="3.83" height="16" fill="#537eae"/>
+<rect x="40.00" y="118" width="323.36" height="16" fill="#517bab"/>
+<rect x="363.36" y="118" width="230.07" height="16" fill="#537eae"/>
+<rect x="593.43" y="118" width="140.66" height="16" fill="#4a719d"/>
+<rect x="734.09" y="118" width="44.11" height="16" fill="#6b8fb9"/>
+<rect x="778.20" y="118" width="39.22" height="16" fill="#6b8fb9"/>
+<rect x="817.42" y="118" width="24.07" height="16" fill="#517bab"/>
+<rect x="841.49" y="118" width="9.30" height="16" fill="#6289b5"/>
+<rect x="850.79" y="118" width="4.94" height="16" fill="#537eae"/>
 <rect x="855.72" y="118" width="2.52" height="16" fill="#6289b5"/>
 <rect x="858.24" y="118" width="2.00" height="16" fill="#6289b5"/>
 <rect x="860.24" y="118" width="2.00" height="16" fill="#6289b5"/>
 <rect x="862.24" y="118" width="2.00" height="16" fill="#6b8fb9"/>
 <rect x="864.24" y="118" width="2.00" height="16" fill="#537eae"/>
 </g>
-<rect x="363.05" y="118" width="1.5" height="16" fill="#0f1318"/>
-<rect x="593.43" y="118" width="1.5" height="16" fill="#0f1318"/>
-<rect x="734.29" y="118" width="1.5" height="16" fill="#0f1318"/>
-<rect x="778.46" y="118" width="1.5" height="16" fill="#0f1318"/>
-<rect x="817.73" y="118" width="1.5" height="16" fill="#0f1318"/>
-<rect x="841.83" y="118" width="1.5" height="16" fill="#0f1318"/>
-<rect x="851.14" y="118" width="1.5" height="16" fill="#0f1318"/>
+<rect x="362.61" y="118" width="1.5" height="16" fill="#0f1318"/>
+<rect x="592.68" y="118" width="1.5" height="16" fill="#0f1318"/>
+<rect x="733.34" y="118" width="1.5" height="16" fill="#0f1318"/>
+<rect x="777.45" y="118" width="1.5" height="16" fill="#0f1318"/>
+<rect x="816.67" y="118" width="1.5" height="16" fill="#0f1318"/>
+<rect x="840.74" y="118" width="1.5" height="16" fill="#0f1318"/>
+<rect x="850.04" y="118" width="1.5" height="16" fill="#0f1318"/>
 <rect x="854.97" y="118" width="1.5" height="16" fill="#0f1318"/>
 <rect x="857.49" y="118" width="1.5" height="16" fill="#0f1318"/>
 <rect x="859.49" y="118" width="1.5" height="16" fill="#0f1318"/>
@@ -41,42 +41,42 @@
 <rect x="863.49" y="118" width="1.5" height="16" fill="#0f1318"/>
 <circle cx="46" cy="185" r="5" fill="#517bab" filter="url(#glow)"/>
 <text x="60" y="190" fill="#f4f6f8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="600">HTML</text>
-<text x="430" y="190" text-anchor="end" fill="#d8dee4" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700">39.5%</text>
+<text x="430" y="190" text-anchor="end" fill="#d8dee4" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700">39.4%</text>
 <rect x="40" y="202" width="390" height="6" rx="3" fill="#1e2630"/>
-<rect x="40" y="202" width="154.00" height="6" rx="3" fill="#517bab"/>
+<rect x="40" y="202" width="153.79" height="6" rx="3" fill="#517bab"/>
 <circle cx="46" cy="237" r="5" fill="#537eae" filter="url(#glow)"/>
 <text x="60" y="242" fill="#f4f6f8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="600">JavaScript</text>
 <text x="430" y="242" text-anchor="end" fill="#d8dee4" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700">28.1%</text>
 <rect x="40" y="254" width="390" height="6" rx="3" fill="#1e2630"/>
-<rect x="40" y="254" width="109.57" height="6" rx="3" fill="#537eae"/>
+<rect x="40" y="254" width="109.42" height="6" rx="3" fill="#537eae"/>
 <circle cx="46" cy="289" r="5" fill="#4a719d" filter="url(#glow)"/>
 <text x="60" y="294" fill="#f4f6f8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="600">Python</text>
 <text x="430" y="294" text-anchor="end" fill="#d8dee4" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700">17.2%</text>
 <rect x="40" y="306" width="390" height="6" rx="3" fill="#1e2630"/>
-<rect x="40" y="306" width="66.99" height="6" rx="3" fill="#4a719d"/>
+<rect x="40" y="306" width="66.90" height="6" rx="3" fill="#4a719d"/>
 <circle cx="46" cy="341" r="5" fill="#6b8fb9" filter="url(#glow)"/>
 <text x="60" y="346" fill="#f4f6f8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="600">GDScript</text>
 <text x="430" y="346" text-anchor="end" fill="#d8dee4" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700">5.4%</text>
 <rect x="40" y="358" width="390" height="6" rx="3" fill="#1e2630"/>
-<rect x="40" y="358" width="21.01" height="6" rx="3" fill="#6b8fb9"/>
+<rect x="40" y="358" width="20.98" height="6" rx="3" fill="#6b8fb9"/>
 <circle cx="46" cy="393" r="5" fill="#6b8fb9" filter="url(#glow)"/>
 <text x="60" y="398" fill="#f4f6f8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="600">CSS</text>
 <text x="430" y="398" text-anchor="end" fill="#d8dee4" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700">4.8%</text>
 <rect x="40" y="410" width="390" height="6" rx="3" fill="#1e2630"/>
-<rect x="40" y="410" width="18.68" height="6" rx="3" fill="#6b8fb9"/>
+<rect x="40" y="410" width="18.65" height="6" rx="3" fill="#6b8fb9"/>
 <circle cx="46" cy="445" r="5" fill="#517bab" filter="url(#glow)"/>
 <text x="60" y="450" fill="#f4f6f8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="600">TypeScript</text>
 <text x="430" y="450" text-anchor="end" fill="#d8dee4" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700">2.9%</text>
 <rect x="40" y="462" width="390" height="6" rx="3" fill="#1e2630"/>
-<rect x="40" y="462" width="11.46" height="6" rx="3" fill="#517bab"/>
+<rect x="40" y="462" width="11.45" height="6" rx="3" fill="#517bab"/>
 <circle cx="46" cy="497" r="5" fill="#6289b5" filter="url(#glow)"/>
 <text x="60" y="502" fill="#f4f6f8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="600">Kotlin</text>
 <text x="430" y="502" text-anchor="end" fill="#d8dee4" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700">1.1%</text>
 <rect x="40" y="514" width="390" height="6" rx="3" fill="#1e2630"/>
-<rect x="40" y="514" width="4.43" height="6" rx="3" fill="#6289b5"/>
+<rect x="40" y="514" width="4.42" height="6" rx="3" fill="#6289b5"/>
 <circle cx="476" cy="185" r="5" fill="#537eae" filter="url(#glow)"/>
 <text x="490" y="190" fill="#f4f6f8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="600">SQL</text>
-<text x="860" y="190" text-anchor="end" fill="#d8dee4" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700">0.5%</text>
+<text x="860" y="190" text-anchor="end" fill="#d8dee4" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700">0.6%</text>
 <rect x="470" y="202" width="390" height="6" rx="3" fill="#1e2630"/>
 <rect x="470" y="202" width="3.00" height="6" rx="3" fill="#537eae"/>
 <circle cx="476" cy="237" r="5" fill="#6289b5" filter="url(#glow)"/>
